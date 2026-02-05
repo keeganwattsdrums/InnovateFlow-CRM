@@ -1016,7 +1016,11 @@
         <div class="container">
             <h2 class="section-title">Request a Demo</h2>
             <p class="section-subtitle">See how InnovateFlow CRM can transform your customer relationships. Schedule a personalized demo with our team.</p>
-            <form class="contact-form" onsubmit="handleFormSubmit(event)">
+            <form class="contact-form" name="demo-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/success.html">
+                <input type="hidden" name="form-name" value="demo-request">
+                <p class="hidden" style="display:none;">
+                    <label>Don't fill this out if you're human: <input name="bot-field"></label>
+                </p>
                 <div class="form-group">
                     <label for="name">Full Name *</label>
                     <input type="text" id="name" name="name" required>
@@ -1120,12 +1124,6 @@
 
         function scrollToDemo() {
             document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            alert('Thank you for your interest! Our team will contact you within 24 hours to schedule your personalized demo.');
-            event.target.reset();
         }
 
         // Smooth scroll for all anchor links
